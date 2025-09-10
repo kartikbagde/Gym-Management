@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="vie+wport" content="width=device-width, initial-scale=1" />
+  <title>Gym Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+  <script src="https://code.highcharts.com/modules/series-label.js"></script>
+  <script src="https://code.highcharts.com/modules/exporting.js"></script>
+  <script src="https://code.highcharts.com/modules/export-data.js"></script>
+  <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+</head>
+<body>
+  <div class="main-layout">
+    <div class="sidebar">
+      <h2>🏋️️ GymPro</h2>
+      <ul>
+        <li><a href="/Details">Details</a></li>
+        <li><a href="/add_member">Add Member</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/settings">Settings</a></li>
+        <li>
+          <div class="dropdown">
+            <a href="#" class="dropbtn">Members ▾</a>
+            <div class="dropdown-content">
+              <a href="/">View Members</a>
+              <a href="/add_member">Add Member</a>
+              <a href="#" onclick="alert('Use the edit button in the table.')">Edit Member</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="{{ url_for('show_active_members') }}">Active Members</a></li>
+        <li><a href="{{ url_for('show_deactive_members') }}">View Deactive Members</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="content-area">
+      <h1>Gym Members Dashboard</h1>
+      
+      <div class="controls">
+        <input type="text" id="searchBar" placeholder="Search members..." onkeyup="searchMembers()" />
+        <a href="/add_member" class="add-member-btn">+ Add Member</a>
+      </div>
+
+      
+      <div id="data-container">
+        <table id="members-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Member Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Membership</th>
+              <th>Join Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for member in members %}
+            <tr>
+              <td>{{ member.id }}</td>
+              <td>{{ member.member_name }}</td>
+              <td>{{ member.age }}</td>
+              <td>{{ member.gender }}</td>
+              <td>{{ member.phone_number }}</td>
+              <td>{{ member.email }}</td>
+              <td>{{ member.membership_type }}</td>
+              <td>{{ member.join_date }}</td>
+              <td>
+                <button onclick="openEditModal({{ member.id }}, '{{ member.member_name }}', {{ member.age }}, '{{ member.gender }}', '{{ member.phone_number }}', '{{ member.email }}', '{{ member.membership_type }}')">Edit</button>
+                <button onclick="deleteMember({{ member.id }})">Delete</button>
+                <form action="{{ url_for('deactivate_member', id=member.id) }}" method="post" style="display:inline;">
+                  <button type="submit">Deactivate</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody> 
+        </table>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div id="editModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="closeEditModal()">&times;</span>
+      <h2>Edit Member</h2>
+      <form id="editForm" onsubmit="submitEdit(event)">
+        <input type="hidden" id="edit-id">
+        <label>Name:</label>
+        <input type="text" id="edit-name" required><br>
+        <label>Age:</label>
+        <input type="number" id="edit-age" required><br>
+        <label>Gender:</label>
+        <select id="edit-gender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select><br>
+        <label>Phone:</label>
+        <input type="text" id="edit-phone" required><br>
+        <label>Email:</label>
+        <input type="email" id="edit-email" required><br>
+        <label>Membership:</label>
+        <input type="text" id="edit-membership" required><br>
+        <div class="form-buttons">
+          <button type="submit">Update</button>
+          <button type="button" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

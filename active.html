@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Active Members</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="main-layout">
+    <div class="sidebar">
+      <h2>🏋️ GymPro</h2>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/add_member">Add Member</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/settings">Settings</a></li>
+        <li><a href="{{ url_for('show_active_members') }}">Active Members</a></li>
+        <li><a href="{{ url_for('show_deactive_members') }}">Deactive Members</a></li>
+      </ul>
+    </div>
+
+    <div class="content-area">
+      <h1>Active Members</h1>
+      {% if active_members %}
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for member in active_members %}
+              <tr>
+                <td>{{ member.id }}</td>
+                <td>{{ member.member_name }}</td>
+                <td>Active ✅</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No active members found.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

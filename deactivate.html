@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deactivated Members</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="main-layout">
+        <div class="sidebar">
+            <h2>🏋️ GymPro</h2>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/add_member">Add Member</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/settings">Settings</a></li>
+                <li><a href="{{ url_for('show_active_members') }}">Active Members</a></li>
+                <li><a href="{{ url_for('show_deactive_members') }}">View Deactive Members</a></li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <h1>Deactivated Members</h1>
+
+            <!-- ✅ Add this debug line -->
+            <p>Total deactivated members: {{ members|length }}</p>
+
+            {% if members %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Member Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Membership</th>
+                        <th>Join Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in members %}
+                    <tr>
+                        <td>{{ member.id }}</td>
+                        <td>{{ member.member_name }}</td>
+                        <td>{{ member.age }}</td>
+                        <td>{{ member.gender }}</td>
+                        <td>{{ member.phone_number }}</td>
+                        <td>{{ member.email }}</td>
+                        <td>{{ member.membership_type }}</td>
+                        <td>{{ member.join_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <p>No deactivated members found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
